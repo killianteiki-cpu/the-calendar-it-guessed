@@ -1,22 +1,22 @@
 """Agent v2: the decision moved out of the prompt and into code.
 
-Three changes, none of them a better prompt:
+Three changes. None of them is a stricter rule in the prompt:
 
   1. One tool, find_free_slots, answers from every source at once (meetings,
      time off, public holidays). The model can no longer read one and forget
      the others.
   2. The prompt no longer states working hours. The model has nothing to guess
      from.
-  3. A guard reads each draft before it is sent (booking/guard.py). A time the
-     calendar did not return this turn does not leave.
+  3. A guard reads each draft before it is sent (booking/guard.py). A time
+     written in the booking format that the calendar did not return this turn
+     does not leave.
 """
 
 from __future__ import annotations
 
-import contextvars
 import datetime as dt
 
-from pydantic_ai import Agent
+from pydantic_ai import Agent, RunContext
 
 from . import slots, world
 
@@ -31,14 +31,12 @@ Call it for the dates the buyer asks about. If they are not free, call it again 
 Never offer or confirm a time that find_free_slots did not return in this conversation.
 Be warm and brief, and answer in the buyer's language. Offer at most three times. {slots.SLOT_FORMAT_HELP}"""
 
-agent = Agent(MODEL, model_settings={"openai_reasoning_effort": "none"}, system_prompt=SYSTEM_PROMPT)
-
-# What the calendar returned during the current turn. The guard reads it.
-returned: contextvars.ContextVar[list[dt.datetime] | None] = contextvars.ContextVar("returned", default=None)
+# deps is this turn's log: every free time the calendar returned. The guard reads it.
+agent = Agent(MODEL, deps_type=list, model_settings={"openai_reasoning_effort": "none"}, system_prompt=SYSTEM_PROMPT)
 
 
-@agent.tool_plain
-def find_free_slots(from_date: str, to_date: str) -> dict:
+@agent.tool
+def find_free_slots(ctx: RunContext[list], from_date: str, to_date: str) -> dict:
     """Free viewing times from from_date to to_date, inclusive (YYYY-MM-DD). At most 14 days per call."""
     try:
         start, end = dt.date.fromisoformat(from_date), dt.date.fromisoformat(to_date)
@@ -48,9 +46,7 @@ def find_free_slots(from_date: str, to_date: str) -> dict:
         return {"error": "to_date is before from_date"}
     end = min(end, start + dt.timedelta(days=13))
     free = slots.free_slots(start, end)
-    log = returned.get()
-    if log is not None:
-        log.extend(free)
+    ctx.deps.extend(free)
     return {
         "from": start.isoformat(),
         "to": end.isoformat(),

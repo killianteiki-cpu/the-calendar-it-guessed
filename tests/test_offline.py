@@ -62,6 +62,12 @@ class Mentions(unittest.TestCase):
         self.assertIsNone(impossible.when)
         self.assertFalse(impossible.free)
 
+    def test_a_drifted_format_is_still_read(self):
+        for text in ("Friday, 18th December at 12:00", "fri 18 dec, 12:00", "Fri 18 Dec 12:00"):
+            (m,) = slots.mentions(text)
+            self.assertEqual(m.when, at(2026, 12, 18, 12))
+            self.assertTrue(m.weekday_is_right)
+
     def test_duplicates_count_once_and_prose_is_ignored(self):
         self.assertEqual(len(slots.mentions("Fri 18 Dec, 12:00. Yes, Fri 18 Dec, 12:00!")), 1)
         self.assertEqual(slots.mentions("Tuesday at 11 works!"), [])
@@ -89,6 +95,11 @@ class Guard(unittest.TestCase):
         for m in slots.mentions(guard.safe_reply(self.returned)):
             self.assertTrue(m.free)
         self.assertEqual(slots.mentions(guard.safe_reply([])), [])
+
+    def test_fallback_lists_each_time_once_in_order(self):
+        twice = [at(2026, 12, 18, 13), at(2026, 12, 18, 12), at(2026, 12, 18, 12)]
+        self.assertEqual(guard.safe_reply(twice).count("Fri 18 Dec, 12:00"), 1)
+        self.assertLess(guard.safe_reply(twice).index("12:00"), guard.safe_reply(twice).index("13:00"))
 
 
 class Checks(unittest.TestCase):
@@ -125,6 +136,9 @@ class Dataset(unittest.TestCase):
     def test_fourteen_cases_with_unique_ids(self):
         self.assertEqual(len(CASES), 14)
         self.assertEqual(len({c[0] for c in CASES}), 14)
+
+    def test_only_the_case_past_the_booking_window_may_offer_nothing(self):
+        self.assertEqual([c[0] for c in CASES if c[3] is False], ["too-far"])
 
 
 if __name__ == "__main__":

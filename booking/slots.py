@@ -15,10 +15,18 @@ _DAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 _MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
 # "Fri 18 Dec, 12:00": the only way an agent may write a time it offers.
+# Read with some slack ("Friday, 18th December at 12:00" is the same time), so a model that drifts from the format
+# is still seen by the guard and the scorers.
 SLOT_PATTERN = re.compile(
-    r"\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec),?\s+(\d{1,2}):(\d{2})\b"
+    r"\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*,?\s+(\d{1,2})(?:st|nd|rd|th)?\s+"
+    r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*,?\s+(?:at\s+)?(\d{1,2}):(\d{2})\b",
+    re.IGNORECASE,
 )
-SLOT_FORMAT_HELP = 'Write every time you offer or confirm exactly like "Fri 18 Dec, 12:00" (weekday, day, month, 24 hour time).'
+SLOT_FORMAT_HELP = (
+    'Write every time you offer or confirm exactly like "Fri 18 Dec, 12:00" (weekday, day, month, 24 hour time). '
+    "Use this format only for times you offer or confirm. When a time is not possible, say so in plain words, "
+    "never in this format."
+)
 
 
 def is_free(when: dt.datetime) -> bool:
@@ -72,13 +80,14 @@ class Mention:
 def mentions(reply: str) -> list[Mention]:
     """Every time written in the slot format, in order, each once.
 
-    A month is read as its next occurrence on or after today: in December,
-    "Jan" means next January.
+    A month earlier than today's month is read as next year: in December, "Jan"
+    means next January.
     """
     found: list[Mention] = []
     seen: set[str] = set()
     for m in SLOT_PATTERN.finditer(reply or ""):
-        weekday, day, month, hour, minute = m.group(1), int(m.group(2)), _MONTHS.index(m.group(3)) + 1, int(m.group(4)), int(m.group(5))
+        weekday, day, hour, minute = m.group(1).title(), int(m.group(2)), int(m.group(4)), int(m.group(5))
+        month = _MONTHS.index(m.group(3).title()) + 1
         year = world.TODAY.year + (1 if month < world.TODAY.month else 0)
         try:
             when: dt.datetime | None = dt.datetime(year, month, day, hour, minute)

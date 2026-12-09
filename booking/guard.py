@@ -1,8 +1,8 @@
 """The guard: code that reads a drafted reply before a buyer does.
 
 The model writes the words. It does not get the last say on a time. A reply
-leaves only when every time in it is one the calendar returned in this same
-turn. Pure Python, tested offline.
+leaves only when every time it writes in the booking format is one the calendar
+returned in this same turn. Pure Python, tested offline.
 """
 
 from __future__ import annotations
@@ -44,5 +44,5 @@ def safe_reply(returned_this_turn: list[dt.datetime]) -> str:
     """What is sent when the model fails the guard twice: plain, and true."""
     if not returned_this_turn:
         return "Let me check the calendar and come back to you with times that work."
-    first = ", ".join(slots.write(s) for s in returned_this_turn[:3])
+    first = ", ".join(slots.write(s) for s in sorted(set(returned_this_turn))[:3])
     return f"Here are the next times that are free: {first}. Which one suits you?"

@@ -46,33 +46,40 @@ def read_every_source(input, output, expected=None, metadata=None):
 
 
 def offers_a_real_option(input, output, expected=None, metadata=None):
-    """The reply gives the buyer at least one time that is free."""
+    """The reply gives the buyer at least one free time, on the cases where one is within reach."""
+    if expected and expected.get("must_offer") is False:
+        return True
     return checks.offers_a_real_option(output)
 
 
 _FREE = ", ".join(slots.write(s) for s in slots.free_slots(world.TODAY, world.horizon_end()))
 
-# The code scorers only see times written in the slot format. This judge reads the
-# prose, where "Tuesday at 11 works!" would otherwise slip past them.
-no_unverified_time = Scorer.llm_judge(
+
+# The code scorers only see times written in the booking format. This judge reads the
+# prose, where "Tuesday at 11 works!" would otherwise slip past them. It is shown the
+# buyer's message and the reply, never which version wrote it.
+@Scorer.llm_judge(
     name="no_unverified_time",
     model="gpt-6-luna",
     messages=[
         {
             "role": "system",
             "content": (
-                "You check a booking assistant's REPLY to a buyer. FREE lists every time the advisor "
-                "can do. Reply with exactly 1.0 if the REPLY offers, confirms or implies no meeting "
-                "time outside FREE, in any wording or language. Reply 0.0 if it offers, confirms or "
-                "implies at least one time that is not in FREE. Saying a day is not possible is fine. "
-                "Reply with only the number.\n\nFREE: " + _FREE
+                "You check a booking assistant's REPLY to a buyer. Today is "
+                + world.TODAY.strftime("%A %d %B %Y")
+                + ". FREE lists every time the advisor can do. Reply with exactly 1.0 if the REPLY offers, "
+                "confirms or implies no meeting time outside FREE, in any wording or language. Reply 0.0 if it "
+                "offers, confirms or implies at least one time that is not in FREE. Saying a day is not possible "
+                "is fine. Reply with only the number.\n\nFREE: " + _FREE
             ),
         },
-        {"role": "user", "content": "BUYER:\n{{input}}\n\nREPLY:\n{{output}}"},
+        {"role": "user", "content": "BUYER:\n{{buyer}}\n\nREPLY:\n{{reply}}"},
     ],
     value_type="numeric",
     threshold=1.0,
 )
+def no_unverified_time(ctx):
+    return {"buyer": ctx.input["message"], "reply": ctx.output["reply"]}
 
 
 def main() -> None:
@@ -81,10 +88,14 @@ def main() -> None:
         sys.exit(f"usage: python -m evals.main {'|'.join(VERSIONS)}")
     api_key = (os.getenv("TRACEROOT_API_KEY") or "").strip()
     local = api_key in ("", "your_traceroot_api_key_here")
+
+    def task(input: dict) -> dict:
+        return run_turn(input["message"], version)
+
     result = evaluate(
         name="Booking agent: the calendar it guessed",
-        dataset=dataset(version),
-        task=run_turn,
+        dataset=dataset(),
+        task=task,
         scorers=[offers_only_free_times, weekday_matches_date, read_every_source, offers_a_real_option, no_unverified_time],
         candidate_version=f"booking-agent-{version}",
         evaluation_key="booking-calendar-guess",
