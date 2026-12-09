@@ -65,12 +65,16 @@ python -m evals.main v2                       # measure the fix
 
 With no `TRACEROOT_API_KEY`, the evals run locally and report nowhere.
 
-With no keys at all, the part that needs no model still runs. It covers the calendar's truth, the guard, and the
-checks behind the scorers:
+With no keys at all, two things still run. The offline tests cover the calendar's truth, the guard and the checks
+behind the scorers. The rehearsal drives both agents, the guard's retry and fallback, the dataset and `evaluate()`
+end to end with a scripted stand-in for the model:
 
 ```bash
 python -m unittest discover -s tests -v       # 23 tests, standard library only
+python -m tests.rehearsal                     # the whole pipeline, no model, no network
 ```
+
+The rehearsal proves the plumbing. Its stand-in is written to guess, so the numbers it prints are not results.
 
 ## What is scored
 
@@ -98,10 +102,13 @@ Two limits, stated up front:
 
 ## Results
 
-Not measured yet. I built and tested everything that runs without a model, and I have not run the two agents against
-a live model. This section will hold the pass rate of each scorer for v1 and v2, the detector's findings on the
-simulated traffic, and screenshots of the traces, as soon as the runs are done. A current model may well call both
-tools every time and guess less often than the one I fought with. The table will say so if it does.
+Not measured yet. What is verified today: the 23 offline tests pass, and the rehearsal runs the full pipeline
+against the released SDKs (traceroot 0.5.2, pydantic-ai 2.80.0) with a scripted model. What is not: I have not run
+the two agents against a live model, so there are no pass rates, no findings and no screenshots here yet.
+
+This section will hold the pass rate of each scorer for v1 and v2, the detector's findings on the simulated traffic,
+and screenshots of the traces. A current model may well call both tools every time and guess less often than the one
+I fought with. The table will say so if it does.
 
 ## The write-up
 
