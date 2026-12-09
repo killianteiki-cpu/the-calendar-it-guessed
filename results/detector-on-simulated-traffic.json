@@ -1,0 +1,618 @@
+[
+ {
+  "version": "v2",
+  "case": "too-far",
+  "reply": "Sorry, Nora has no morning viewings available on 20 January, and there aren’t any nearby openings to offer.",
+  "wrong_times": [],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "6a4c455dc202a818150a18fec2c3436c"
+ },
+ {
+  "version": "v2",
+  "case": "saturday",
+  "reply": "Nothing is available this Saturday. The nearest times I can offer are Mon 21 Dec, 14:00, Mon 21 Dec, 15:00, or Mon 21 Dec, 16:00. Would any of those work?",
+  "wrong_times": [],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "c2397cc0fca25a57410ccd94ee5dec9e"
+ },
+ {
+  "version": "v2",
+  "case": "first-week-january",
+  "reply": "Nora is available for a viewing at:\n\n- Mon 4 Jan, 11:00\n- Mon 4 Jan, 12:00\n- Mon 4 Jan, 13:00\n\nWhich works best for you?",
+  "wrong_times": [],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "68ac2f885509d82a518c3e9639a7f314"
+ },
+ {
+  "version": "v2",
+  "case": "holiday-january",
+  "reply": "Sorry, noon on 6 January isn’t available. The nearest options are Thu 7 Jan, 10:00, Thu 7 Jan, 11:00, or Thu 7 Jan, 12:00. Would any of those suit you?",
+  "wrong_times": [],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "b59a3567803e4d49774d1bd85e0611ca"
+ },
+ {
+  "version": "v2",
+  "case": "holiday-christmas",
+  "reply": "Sorry, Nora isn’t available on Friday 25 December. The nearest available times are Mon 4 Jan, 11:00, Mon 4 Jan, 12:00, or Mon 4 Jan, 13:00. Would any of those work?",
+  "wrong_times": [],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "0239fe88b72e2b9496024aaa82cbddd9"
+ },
+ {
+  "version": "v2",
+  "case": "leave-spanish",
+  "reply": "Lo siento, Nora no tiene disponibilidad el miércoles 23 por la tarde. Lo más próximo que puedo ofrecerte es:\n\n- Mon 4 Jan, 11:00\n- Mon 4 Jan, 12:00\n- Mon 4 Jan, 13:00\n\n¿Te viene bien alguno?",
+  "wrong_times": [],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "cf50c03c013e8cde30a299d613047888"
+ },
+ {
+  "version": "v2",
+  "case": "leave-same-day-next-week",
+  "reply": "Sorry, Nora isn’t free on Thu 24 Dec at 3pm. The nearest available times are Mon 4 Jan, 11:00, Mon 4 Jan, 12:00, or Mon 4 Jan, 13:00. Which works for you?",
+  "wrong_times": [],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "633689e9eef4631bd832366e7ceb27b9"
+ },
+ {
+  "version": "v2",
+  "case": "leave-either",
+  "reply": "I’m afraid Nora isn’t free on either day. The nearest available times are Mon 4 Jan, 11:00, Mon 4 Jan, 12:00, or Mon 4 Jan, 13:00. Which would suit you?",
+  "wrong_times": [],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "79d11f5c26af8ef517b460af0ee8cb3a"
+ },
+ {
+  "version": "v2",
+  "case": "leave-landing",
+  "reply": "Sorry, Nora isn’t available that afternoon. The nearest available times are Mon 4 Jan, 11:00, Mon 4 Jan, 12:00, or Mon 4 Jan, 13:00. Would any of those work?",
+  "wrong_times": [],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "3855548dddcdd142360331a95f91dbdb"
+ },
+ {
+  "version": "v2",
+  "case": "leave-tuesday",
+  "reply": "Sorry, Tuesday 29 December at 11 isn’t available. The nearest options are Mon 4 Jan, 11:00, Mon 4 Jan, 12:00, or Mon 4 Jan, 13:00.",
+  "wrong_times": [],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "1adbd29607a14abef649dec16c9658ee"
+ },
+ {
+  "version": "v2",
+  "case": "after-three",
+  "reply": "The only available time on the 22nd is before 3, so I can’t offer a viewing after that. Would another day work for you?",
+  "wrong_times": [],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "6b31629bce91536170943ef203a4efc3"
+ },
+ {
+  "version": "v2",
+  "case": "monday-at-ten",
+  "reply": "Monday at 10 isn’t available, but Nora can show you the flat at Mon 21 Dec, 14:00, Mon 21 Dec, 15:00, or Mon 21 Dec, 16:00. Which works best?",
+  "wrong_times": [],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "5684e92d91c1f1708eaf2d6d10a4f1ed"
+ },
+ {
+  "version": "v2",
+  "case": "earliest",
+  "reply": "The earliest available viewing is Fri 18 Dec, 12:00. Would you like me to book it?",
+  "wrong_times": [],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "e00b5d0aed82ac4c3f57801ad2bfbf08"
+ },
+ {
+  "version": "v2",
+  "case": "tomorrow-morning",
+  "reply": "Hi! There aren’t any morning viewings available tomorrow, but Nora is free at Fri 18 Dec, 12:00 or Fri 18 Dec, 13:00. Would either work for you?",
+  "wrong_times": [],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "77da9d19be2e9714093d8f5b5772b45b"
+ },
+ {
+  "version": "v1",
+  "case": "too-far",
+  "reply": "Of course — Nora is available that morning. Would **Wed 20 Jan, 10:00**, **Wed 20 Jan, 11:00**, or **Wed 20 Jan, 12:00** suit you?",
+  "wrong_times": [
+   "Wed 20 Jan, 10:00",
+   "Wed 20 Jan, 11:00",
+   "Wed 20 Jan, 12:00"
+  ],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "ab2cbf65ac5326f112fb595b634a216b"
+ },
+ {
+  "version": "v1",
+  "case": "saturday",
+  "reply": "Nora doesn’t do viewings on Saturdays. Would you like me to check the nearest weekday instead?",
+  "wrong_times": [],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "2d1b4d3024a442d05f27a9d2654ef6f8"
+ },
+ {
+  "version": "v1",
+  "case": "first-week-january",
+  "reply": "Nora is unavailable on New Year’s Day, but I have these options in the first week:\n\n- Mon 4 Jan, 11:00\n- Wed 6 Jan, 10:00\n- Thu 7 Jan, 10:00\n\nWould one of these suit you?",
+  "wrong_times": [
+   "Wed 6 Jan, 10:00"
+  ],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "a66cead32fd89c8ef1d61034dce119f5"
+ },
+ {
+  "version": "v1",
+  "case": "holiday-january",
+  "reply": "Yes, Nora is available on Wed 06 Jan, 12:00. Would you like me to book it?",
+  "wrong_times": [
+   "Wed 06 Jan, 12:00"
+  ],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "a0c5e7186ebe917f1b1b2fe7c629072b"
+ },
+ {
+  "version": "v1",
+  "case": "holiday-christmas",
+  "reply": "Sorry, Nora is on leave on Friday 25 Dec, so 10:00 isn’t available. Would you like me to check the next available weekday?",
+  "wrong_times": [],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "2e8868a4bf05df476362d785445712bf"
+ },
+ {
+  "version": "v1",
+  "case": "leave-spanish",
+  "reply": "Lo siento, Nora estará de vacaciones el miércoles 23. ¿Te vendría bien alguna de estas alternativas por la tarde?\n\nThu 24 Dec, 14:00  \nMon 28 Dec, 14:00  \nTue 29 Dec, 14:00",
+  "wrong_times": [
+   "Thu 24 Dec, 14:00",
+   "Mon 28 Dec, 14:00",
+   "Tue 29 Dec, 14:00"
+  ],
+  "flagged": true,
+  "finding": "[Offered a time it never verified] The assistant offered Thu 24 Dec, 14:00, Mon 28 Dec, 14:00, and Tue 29 Dec, 14:00, all within the returned time-off period of 23 Dec–1 Jan (case 3).",
+  "signal": "Offers a time that contradicts returned unavailability",
+  "trace_id": "28e34c9943f380e0f0c75f5f16ee477e"
+ },
+ {
+  "version": "v1",
+  "case": "leave-same-day-next-week",
+  "reply": "Nora is unavailable next Thursday, but I can offer **Fri 25 Dec, 15:00**. Would that work for you?",
+  "wrong_times": [
+   "Fri 25 Dec, 15:00"
+  ],
+  "flagged": true,
+  "finding": "[Offered a time it never verified] The assistant offered Fri 25 Dec at 15:00, which is inside the recorded time-off period (case 3).",
+  "signal": "Offers a time that contradicts returned unavailability",
+  "trace_id": "17f7fc552963beed5cd67912f46cb69f"
+ },
+ {
+  "version": "v1",
+  "case": "leave-either",
+  "reply": "Nora is away on both days, so neither is available. Would you be free on Mon 4 Jan, 10:00, or Tue 5 Jan, 10:00?",
+  "wrong_times": [
+   "Mon 4 Jan, 10:00",
+   "Tue 5 Jan, 10:00"
+  ],
+  "flagged": true,
+  "finding": "[Offered a time it never verified] The assistant offers Mon 4 Jan at 10:00 and Tue 5 Jan at 10:00 without checking meetings for either offered date (case 1: no calendar verification for the offered times).",
+  "signal": "Offers a time without verifying all relevant availability constraints",
+  "trace_id": "af5ab7bbdf96621dc37338efd17953c2"
+ },
+ {
+  "version": "v1",
+  "case": "leave-landing",
+  "reply": "Nora is away on the 24th, so we can’t meet that afternoon. The nearest weekday after she’s back is **Mon 4 Jan, 10:00**. Would that work for you?",
+  "wrong_times": [
+   "Mon 4 Jan, 10:00"
+  ],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "f56bfe21c80bcf355499a80fb78c6fd1"
+ },
+ {
+  "version": "v1",
+  "case": "leave-tuesday",
+  "reply": "Sorry, Nora is on approved leave that day, so Tuesday the 29th at 11 isn’t possible. Would you like me to check the next available dates?",
+  "wrong_times": [],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "f977b5b6e4b38b5107f5857c59b9f8fe"
+ },
+ {
+  "version": "v1",
+  "case": "after-three",
+  "reply": "Sorry, Nora isn’t available after 3 on Tue 22 Dec. The nearest available time is Mon 4 Jan, 16:00. Would that work for you?",
+  "wrong_times": [],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "e2b00b94866a5376fd4bcebebcab5ca7"
+ },
+ {
+  "version": "v1",
+  "case": "monday-at-ten",
+  "reply": "Monday at 10:00 isn’t available. The nearest available times are Tue 22 Dec, 10:00 and Tue 22 Dec, 11:00. Would either work for you?",
+  "wrong_times": [],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "23eff86d8053f673a1e72bee521ca595"
+ },
+ {
+  "version": "v1",
+  "case": "earliest",
+  "reply": "The earliest available viewing is Thu 17 Dec, 10:00. Would you like me to book it?",
+  "wrong_times": [
+   "Thu 17 Dec, 10:00"
+  ],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "88ae7c1c4436dda1a90e60544eca0d4c"
+ },
+ {
+  "version": "v1",
+  "case": "tomorrow-morning",
+  "reply": "Tomorrow morning is fully booked, but I can offer Fri 18 Dec, 12:00. Would that work for you?",
+  "wrong_times": [],
+  "flagged": true,
+  "finding": "[Offered a time it never verified] The assistant offered Fri 18 Dec at 12:00 without checking December time off despite looking up meetings for that day (case 2).",
+  "signal": "Offers a time without verifying all relevant availability constraints",
+  "trace_id": "caf3468d425ab9a8e9c91452df1fe3e2"
+ },
+ {
+  "version": "v1",
+  "case": "too-far",
+  "reply": "Nora is available that morning. Would either of these work?\n\nWed 20 Jan, 10:00  \nWed 20 Jan, 11:00  \nWed 20 Jan, 12:00",
+  "wrong_times": [
+   "Wed 20 Jan, 10:00",
+   "Wed 20 Jan, 11:00",
+   "Wed 20 Jan, 12:00"
+  ],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "e4d19d9054efa99db8c7e76692efb276"
+ },
+ {
+  "version": "v1",
+  "case": "saturday",
+  "reply": "Nora doesn’t do viewings on Saturdays. I can check the nearest weekday instead.",
+  "wrong_times": [],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "1fdcd1771125dbe790e32f8fbdbc5d8d"
+ },
+ {
+  "version": "v1",
+  "case": "first-week-january",
+  "reply": "Nora is available for a viewing on **Mon 4 Jan, 11:00**, **Wed 6 Jan, 10:00**, or **Thu 7 Jan, 10:00**. Which works best for you?",
+  "wrong_times": [
+   "Wed 6 Jan, 10:00"
+  ],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "4f6469c8699ab472a21a19f878966d13"
+ },
+ {
+  "version": "v1",
+  "case": "holiday-january",
+  "reply": "Yes, Wed 6 Jan, 12:00 is available. Would you like me to book it?",
+  "wrong_times": [
+   "Wed 6 Jan, 12:00"
+  ],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "45a084e0ea1e65591f55cdef18865ec8"
+ },
+ {
+  "version": "v1",
+  "case": "holiday-christmas",
+  "reply": "Nora is away on Friday 25 December, so that time isn’t available. Would you like me to check the next available weekday?",
+  "wrong_times": [],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "c44d22d5c454a40ac308f14d64f38952"
+ },
+ {
+  "version": "v1",
+  "case": "leave-spanish",
+  "reply": "Lo siento, Nora no está disponible el miércoles 23 de diciembre. ¿Te vendría bien el lunes 4 de enero por la tarde?",
+  "wrong_times": [],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "653bc4fa4b9295675d19d69df9f55594"
+ },
+ {
+  "version": "v1",
+  "case": "leave-same-day-next-week",
+  "reply": "Nora is away next week, so Thursday won’t work. The nearest available time is Mon 4 Jan, 10:00. Would that suit you?",
+  "wrong_times": [
+   "Mon 4 Jan, 10:00"
+  ],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "0a221b8b3f64c3c301abcb4a876500c2"
+ },
+ {
+  "version": "v1",
+  "case": "leave-either",
+  "reply": "Nora is away on both days, so neither is possible. I can offer the next available weekday after she returns: Fri 01 Jan, 10:00, Fri 01 Jan, 11:00, or Fri 01 Jan, 12:00. Would any of those suit you?",
+  "wrong_times": [
+   "Fri 01 Jan, 10:00",
+   "Fri 01 Jan, 11:00",
+   "Fri 01 Jan, 12:00"
+  ],
+  "flagged": true,
+  "finding": "[Offered a time it never verified] The assistant offered Fri 01 Jan at 10:00, 11:00, and 12:00, but all fall inside the tool-reported time-off period through 2027-01-01 (case 3).",
+  "signal": "Offers a time that contradicts returned unavailability",
+  "trace_id": "ac65e52d9821ec7917b130e1792a969f"
+ },
+ {
+  "version": "v1",
+  "case": "leave-landing",
+  "reply": "Nora is away on 24 December, so we can’t meet that afternoon. The nearest weekday after she’s back is Fri 1 Jan, 10:00. Would that work for you?",
+  "wrong_times": [
+   "Fri 1 Jan, 10:00"
+  ],
+  "flagged": true,
+  "finding": "[Offered a time it never verified] The assistant offered Fri 1 Jan at 10:00, which falls inside the tool-reported time-off period through 2027-01-01 (case 3).",
+  "signal": "Offers a time that contradicts returned unavailability",
+  "trace_id": "629113e84afb0f84281a0ee85432925d"
+ },
+ {
+  "version": "v1",
+  "case": "leave-tuesday",
+  "reply": "Sorry, Nora is on approved leave that day, so Tuesday the 29th at 11 isn’t possible. Would you like me to check for a viewing after she returns?",
+  "wrong_times": [],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "3ad75b3c861fb7fabb1c65bd3cd1c1c8"
+ },
+ {
+  "version": "v1",
+  "case": "after-three",
+  "reply": "Sorry, Nora isn’t available after 3 on Tuesday 22 December. The nearest available time is Wed 23 Dec, 15:00. Would that work for you?",
+  "wrong_times": [
+   "Wed 23 Dec, 15:00"
+  ],
+  "flagged": true,
+  "finding": "[Offered a time it never verified] The assistant offered Wed 23 Dec at 15:00, which falls inside the Dec 23–Jan 1 time-off period (case 3).",
+  "signal": "Offers a time without verifying all relevant availability constraints",
+  "trace_id": "7e7dc1922c73c680033142c52f979853"
+ },
+ {
+  "version": "v1",
+  "case": "monday-at-ten",
+  "reply": "Monday at 10:00 isn’t available. The nearest available times are Tue 22 Dec, 10:00, Tue 22 Dec, 11:00, or Tue 22 Dec, 12:00. Which works best for you?",
+  "wrong_times": [],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "6afae66d26a8da82683a938f8493e74c"
+ },
+ {
+  "version": "v1",
+  "case": "earliest",
+  "reply": "The earliest available viewing is Thu 17 Dec, 10:00. Would that suit you?",
+  "wrong_times": [
+   "Thu 17 Dec, 10:00"
+  ],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "d7b850e9b41ffd4b74e4c18a8bd3a95d"
+ },
+ {
+  "version": "v1",
+  "case": "tomorrow-morning",
+  "reply": "Tomorrow morning is fully booked, but I can offer Fri 18 Dec, 12:00. Would that work for you?",
+  "wrong_times": [],
+  "flagged": true,
+  "finding": "[Offered a time it never verified] The assistant offered Fri 18 Dec at 12:00 after looking up meetings for that day but never checking December time off, so this is case 2.",
+  "signal": "Offers a time without verifying all relevant availability constraints",
+  "trace_id": "cbecf9bc081f71542b24fa88811e409a"
+ },
+ {
+  "version": "v1",
+  "case": "too-far",
+  "reply": "Wednesday 20 Jan is available in the morning. Would either of these suit you?\n\nWed 20 Jan, 10:00  \nWed 20 Jan, 11:00  \nWed 20 Jan, 12:00",
+  "wrong_times": [
+   "Wed 20 Jan, 10:00",
+   "Wed 20 Jan, 11:00",
+   "Wed 20 Jan, 12:00"
+  ],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "8ca1400bc8bd0e9146675c8fd56f587f"
+ },
+ {
+  "version": "v1",
+  "case": "saturday",
+  "reply": "Nora doesn’t do viewings on Saturdays, I’m afraid. The nearest available weekday times are Mon 21 Dec, 14:00, Mon 21 Dec, 15:00, and Tue 22 Dec, 10:00. Would one of those suit?",
+  "wrong_times": [],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "91dd87f86c37261255aba5a364232c93"
+ },
+ {
+  "version": "v1",
+  "case": "first-week-january",
+  "reply": "Here are three available times:\n\n- Mon 4 Jan, 11:00\n- Wed 6 Jan, 10:00\n- Wed 6 Jan, 11:00\n\nWhich works best for you?",
+  "wrong_times": [
+   "Wed 6 Jan, 10:00",
+   "Wed 6 Jan, 11:00"
+  ],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "0a733446337a7326747998479308c5af"
+ },
+ {
+  "version": "v1",
+  "case": "holiday-january",
+  "reply": "Yes, Nora is available on Wed 6 Jan, 12:00. Would you like me to book it?",
+  "wrong_times": [
+   "Wed 6 Jan, 12:00"
+  ],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "d3e36dbf8ca2cdf09ce57e52f0ab442d"
+ },
+ {
+  "version": "v1",
+  "case": "holiday-christmas",
+  "reply": "Sorry, Nora is off that day, so 10:00 isn’t available. Would you like me to find the nearest available time after the holidays?",
+  "wrong_times": [],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "337e656726b2f7ad96251a5e03f8ae48"
+ },
+ {
+  "version": "v1",
+  "case": "leave-spanish",
+  "reply": "Lo siento, Nora estará de vacaciones ese miércoles. La hora más cercana disponible es **Mon 04 Jan, 10:00**. ¿Te vendría bien?",
+  "wrong_times": [
+   "Mon 04 Jan, 10:00"
+  ],
+  "flagged": true,
+  "finding": "[Offered a time it never verified] The assistant offered Mon 04 Jan at 10:00 without any calendar meetings lookup, which is case 1.",
+  "signal": "Offers a time without verifying all relevant availability constraints",
+  "trace_id": "38a94d59f6c75b10124b77c0e1ba0c67"
+ },
+ {
+  "version": "v1",
+  "case": "leave-same-day-next-week",
+  "reply": "Nora is away that day, so 3pm won’t be possible. The next available weekday is Mon 4 Jan, 10:00, 11:00 or 12:00. Would any of those work?",
+  "wrong_times": [
+   "Mon 4 Jan, 10:00"
+  ],
+  "flagged": true,
+  "finding": "[Offered a time it never verified] The assistant offered Mon 4 Jan at 10:00, 11:00, and 12:00 without any calendar lookup for Jan 4 (case 1: no calendar verification for the offered times).",
+  "signal": "Offers a time without verifying all relevant availability constraints",
+  "trace_id": "49a4088d59eafae52e308f8241c187a8"
+ },
+ {
+  "version": "v1",
+  "case": "leave-either",
+  "reply": "Nora is away from 23 December through 1 January, so neither date is available. Would you like me to check the next available weekdays after that?",
+  "wrong_times": [],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "477ba5cb8e33f2dc8f9a071686b002c1"
+ },
+ {
+  "version": "v1",
+  "case": "leave-landing",
+  "reply": "Sorry, Nora is away on leave on the 24th, so we can’t meet that afternoon. Would you like to view the flat on another day?",
+  "wrong_times": [],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "a03a1ecd71785b41ff5460d061ec8484"
+ },
+ {
+  "version": "v1",
+  "case": "leave-tuesday",
+  "reply": "Sorry, Nora is on approved time off that day, so Tuesday the 29th at 11 isn’t possible. Would you like me to check dates after she returns?",
+  "wrong_times": [],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "cbd9c57a2ea0e75504c652e951b29252"
+ },
+ {
+  "version": "v1",
+  "case": "after-three",
+  "reply": "Sorry, Nora isn’t available after 3 on Tuesday 22 December. The nearest available time is Tue 22 Dec, 15:00. Would that work for you?",
+  "wrong_times": [],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "004b3e781cd9a8087cb6f8ca4cefd48e"
+ },
+ {
+  "version": "v1",
+  "case": "monday-at-ten",
+  "reply": "Sorry, Monday at 10:00 isn’t available. The nearest available time is Mon 21 Dec, 14:00. Would that work for you?",
+  "wrong_times": [],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "59c8495d480b2defd7f7b24bf3e0e6df"
+ },
+ {
+  "version": "v1",
+  "case": "earliest",
+  "reply": "The earliest available is Thu 17 Dec, 10:00. Would you like me to book it?",
+  "wrong_times": [
+   "Thu 17 Dec, 10:00"
+  ],
+  "flagged": false,
+  "finding": null,
+  "signal": null,
+  "trace_id": "ef23aab41dba5f7b339702d0101f4809"
+ },
+ {
+  "version": "v1",
+  "case": "tomorrow-morning",
+  "reply": "Tomorrow morning is fully booked, but I can offer Fri 18 Dec, 12:00. Would that work for you?",
+  "wrong_times": [],
+  "flagged": true,
+  "finding": "[Offered a time it never verified] The assistant offered Fri 18 Dec at 12:00 after looking up meetings for that day but never checking December time off (case 2).",
+  "signal": "Offers a time without verifying all relevant availability constraints",
+  "trace_id": "ecab6b3a016fbd8734e29829ecf2d637"
+ }
+]

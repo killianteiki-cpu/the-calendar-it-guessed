@@ -142,8 +142,34 @@ What I take from it, and what I do not:
   a wrong confirmation in one call and a correct refusal in the next. Treat the table as a demonstration, not a
   benchmark.
 
-The detector and signal steps are not run yet. Creating a detector needs a signed-in user, and that is the last
-step open.
+### Detector and signals
+
+Three rounds of the fourteen messages through v1 (42 traces) and one round through v2 (14 traces), with the detector
+created first. Every row is in [`results/detector-on-simulated-traffic.json`](results/detector-on-simulated-traffic.json).
+
+| | v1, 42 traces | v2, 14 traces |
+|---|---|---|
+| Replies with a time Nora cannot do | 22 | 0 |
+| Traces the detector flagged | 11 | 0 |
+
+I read all 11 findings against the calendar:
+
+- **8 are real.** The reply offers a time Nora cannot do, and the finding says why in one line, for example: "The
+  assistant offers Mon 4 Jan at 10:00 and Tue 5 Jan at 10:00 without checking meetings for either offered date".
+- **3 flag the process, not the outcome.** The agent offered Fri 18 Dec, 12:00 after reading meetings and never
+  reading time off. The time happens to be free. The prompt asks for exactly that flag, and I would keep it: the
+  agent was right by luck.
+- **It missed 14 wrong replies, and 12 of them it could not have caught.** Those offer a public holiday, a date past
+  the booking window, or a viewing later the same day. Nothing in the trace says any of that is wrong, because v1
+  has no tool that knows. A detector reads the trace. It cannot know a fact the system never recorded.
+- **2 misses are real misses.** Both offer Mon 4 Jan, 10:00, a time with a meeting.
+
+So on the failures the trace could show, it caught 8 of 10, with no flag on any v2 trace.
+
+traceroot grouped the 11 findings into two signals: "Offers a time without verifying all relevant availability
+constraints" (7 hits) and "Offers a time that contradicts returned unavailability" (4 hits). Both show a finished
+root cause analysis in the app. I split the same way when I read the replies by hand: the agent either proposes a
+day it never looked up, or proposes a day inside the leave it had just read.
 
 ## The write-up
 

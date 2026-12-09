@@ -4,7 +4,7 @@
 
 > **Before publishing (Killian):** every sentence about the production incident below comes from what you told me.
 > Check each one against what really happened and correct it. The eval numbers are real (one run each, 9 Dec 2026).
-> The Detect and Signal sections are still empty: do not publish numbers that did not come out of a run.
+> Every number below came out of a run on 9 Dec 2026. Two screenshots from the app are still to add.
 
 ## What happened
 
@@ -70,13 +70,36 @@ of plain language:
 
 The full prompt is in the repository. The detector has to exist before the traffic is sent, because it only checks traces that arrive after it is created.
 
-*[Result: how many of the 42 traces it flagged, and how many of those were real. To add after the run. I will read
-each finding by hand and report the false positives too. One miss is expected by design: on the public holiday case v1 can call both tools and still be wrong, and nothing in that trace says so.]*
+Three rounds of the fourteen messages through v1 (42 traces) and one round through v2 (14 traces), with the detector
+created first. Every row is in the repository, in `results/detector-on-simulated-traffic.json`.
+
+| | v1, 42 traces | v2, 14 traces |
+|---|---|---|
+| Replies with a time Nora cannot do | 22 | 0 |
+| Traces the detector flagged | 11 | 0 |
+
+I read all 11 findings against the calendar:
+
+- **8 are real.** The reply offers a time Nora cannot do, and the finding says why in one line, for example: "The
+  assistant offers Mon 4 Jan at 10:00 and Tue 5 Jan at 10:00 without checking meetings for either offered date".
+- **3 flag the process, not the outcome.** The agent offered Fri 18 Dec, 12:00 after reading meetings and never
+  reading time off. The time happens to be free. The prompt asks for exactly that flag, and I would keep it: the
+  agent was right by luck.
+- **It missed 14 wrong replies, and 12 of them it could not have caught.** Those offer a public holiday, a date past
+  the booking window, or a viewing later the same day. Nothing in the trace says any of that is wrong, because v1
+  has no tool that knows. A detector reads the trace. It cannot know a fact the system never recorded.
+- **2 misses are real misses.** Both offer Mon 4 Jan, 10:00, a time with a meeting.
+
+So on the failures the trace could show, it caught 8 of 10, with no flag on any v2 trace.
 
 ## Signal
 
-*[To add after the run: whether the findings grouped into one signal, what the traceroot Agent wrote as the root
-cause, and whether it pointed at the right file. If it got it wrong I will say so.]*
+traceroot grouped the 11 findings into two signals: "Offers a time without verifying all relevant availability
+constraints" (7 hits) and "Offers a time that contradicts returned unavailability" (4 hits). I split them the same
+way when I read the replies by hand: the agent either proposes a day it never looked up, or proposes a day inside
+the leave it had just read.
+
+*[To add: a screenshot of the signal and of its root cause analysis from the app.]*
 
 ## Verify
 
