@@ -100,8 +100,17 @@ def main() -> None:
         candidate_version=f"booking-agent-{version}",
         evaluation_key="booking-calendar-guess",
         local=local,
+        # One case at a time: the agents share one model client, and run_sync opens an event loop per
+        # call, so parallel cases fail with "bound to a different event loop".
+        max_concurrency=1,
     )
     print(result.summary())
+    for item in result.results:
+        if item.error:
+            print(f"  errored: {item.case_id}: {item.error}")
+    out = os.getenv("EVAL_SAVE_TO")
+    if out:
+        result.save(out)
     url = getattr(getattr(result, "upload_state", None), "dashboard_url", None)
     if url:
         print(f"\nView the run: {url}")

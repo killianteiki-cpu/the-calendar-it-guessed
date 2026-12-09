@@ -46,10 +46,14 @@ def find_free_slots(ctx: RunContext[list], from_date: str, to_date: str) -> dict
         return {"error": "to_date is before from_date"}
     end = min(end, start + dt.timedelta(days=13))
     free = slots.free_slots(start, end)
-    ctx.deps.extend(free)
+    # When the range is empty, hand back the next free times after it, so the model has something true to offer
+    # and no reason to search on its own.
+    later = [] if free else slots.free_slots(end + dt.timedelta(days=1), world.horizon_end())[:3]
+    ctx.deps.extend(free + later)
     return {
         "from": start.isoformat(),
         "to": end.isoformat(),
         "free": [slots.write(s) for s in free],
+        "next_free_after_this_range": [slots.write(s) for s in later],
         "note": "Days with nothing listed have no free time. Booking opens up to 28 days ahead.",
     }

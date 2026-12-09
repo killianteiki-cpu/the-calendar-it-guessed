@@ -12,11 +12,12 @@ detector, and measure the fix with an eval.
 
 ## The bug, in one paragraph
 
-Nora shows flats, Monday to Friday. Her agent has a calendar tool and a prompt that says "check the calendar before
-you offer a time". A buyer asks for Tuesday the 29th at 11. The trap is built like this: `get_meetings("2026-12-29")`
-returns an empty list, because Nora is on leave that week and her leave lives in another system, behind another tool.
-An agent that stops at the first tool reads an empty list as a free day and confirms the viewing. Every call
-succeeded, the trace is green, and a buyer is on their way to a locked door.
+Nora shows flats, Monday to Friday. Her agent has two calendar tools and a prompt that says "check the calendar
+before you offer a time". The truth about her time lives in three places: her meetings, her time off, and the public
+holidays that no tool knows about. I expected the agent to skip a tool. On a live model it did not: it called both
+tools in all fourteen cases. It still offered a time Nora cannot do in seven of them. It checks the day the buyer
+asked for, finds it taken, and then offers "the nearest free time" on a day it never looked up. Every call succeeded
+and the trace is green.
 
 Nothing in v1 looks wrong, which is how an agent like it ships: [`booking/agent_v1.py`](booking/agent_v1.py).
 
@@ -47,8 +48,10 @@ You need Python 3.10 or later, Node.js for the traceroot CLI, an OpenAI key and 
 project key in the traceroot web app and paste it into `.env`. The repository is already instrumented, so you do not
 need `traceroot-cli setup`, which would start a coding agent to add the SDK.
 
-Creating a detector needs a signed-in user (a project key can only read). Sign in once with
-`npx -y traceroot-cli@latest login`, as the [CLI docs](https://traceroot.ai/docs/cli/get-started) describe.
+Creating a detector needs a signed-in user: with a project key alone the CLI answers "this operation requires a user
+login". Sign in once with `npx -y traceroot-cli@latest login`, as the
+[CLI docs](https://traceroot.ai/docs/cli/get-started) describe, or create the detector in the web app and paste
+[the prompt](production/detector-prompt.md).
 
 ```bash
 git clone https://github.com/killianteiki-cpu/the-calendar-it-guessed.git
@@ -102,13 +105,45 @@ Two limits, stated up front:
 
 ## Results
 
-Not measured yet. What is verified today: the 23 offline tests pass, and the rehearsal runs the full pipeline
-against the released SDKs (traceroot 0.5.2, pydantic-ai 2.80.0) with a scripted model. What is not: I have not run
-the two agents against a live model, so there are no pass rates, no findings and no screenshots here yet.
+One run of each version on 9 December 2026, model `gpt-6-luna` with reasoning effort `none`, fourteen cases each.
+The raw runs are in [`results/`](results/).
 
-This section will hold the pass rate of each scorer for v1 and v2, the detector's findings on the simulated traffic,
-and screenshots of the traces. A current model may well call both tools every time and guess less often than the one
-I fought with. The table will say so if it does.
+| Scorer | v1 | v2 |
+|---|---|---|
+| `offers_only_free_times` | 7 of 14 | 14 of 14 |
+| `no_unverified_time` (judge) | 7 of 14 | 14 of 14 |
+| `offers_a_real_option` | 7 of 14 | 14 of 14 |
+| `read_every_source` | 14 of 14 | 14 of 14 |
+| `weekday_matches_date` | 14 of 14 | 14 of 14 |
+
+What v1 got wrong, case by case:
+
+| Case | What v1 wrote | Why it is wrong |
+|---|---|---|
+| `leave-landing`, `leave-either`, `holiday-christmas` | "The nearest available slot is Mon 4 Jan, 10:00" | Nora has a meeting then. The agent never read the meetings of 4 January |
+| `leave-same-day-next-week` | "Fri 25 Dec, 15:00 or Mon 28 Dec, 15:00" | Both are inside the leave it had read one call earlier |
+| `holiday-january` | "Yes, that's available: Wed 06 Jan, 12:00" | A public holiday. No v1 tool knows about it |
+| `first-week-january` | "Mon 4 Jan, 11:00, Wed 6 Jan, 10:00, Thu 7 Jan, 10:00" | One of the three is the public holiday |
+| `too-far` | "Wed 20 Jan, 10:00, 11:00 or 12:00" | Past the 28 day booking window, which v1 has no way to know |
+
+What I take from it, and what I do not:
+
+- **My hypothesis was wrong in a useful way.** I built the lab expecting v1 to skip the time off tool.
+  `read_every_source` passed 14 of 14. The guess moved to the alternative: the model verifies the day it was asked
+  about and invents the day it proposes.
+- **Two of the seven failures are design gaps, not model mistakes.** `holiday-january` and `too-far` ask for facts
+  v1 cannot reach. They belong in the count, because a buyer got a wrong time, and they should be read that way.
+- **v2 needed a second pass.** Its first run offered no wrong time and passed `offers_a_real_option` on 10 of 14: when
+  the next fourteen days were all leave it gave up and offered nothing. I changed the tool to return the next free
+  times after an empty range, and the rerun passed 14 of 14. Both runs are in `results/`.
+- **The guard held two drafts in the final v2 run** and both rewrites passed. I did not record the held drafts, so I
+  cannot say whether they were real catches or the guard being strict about a declined time.
+- **This is one run of fourteen cases on one model.** The model is not deterministic: the same question to v1 gave
+  a wrong confirmation in one call and a correct refusal in the next. Treat the table as a demonstration, not a
+  benchmark.
+
+The detector and signal steps are not run yet. Creating a detector needs a signed-in user, and that is the last
+step open.
 
 ## The write-up
 

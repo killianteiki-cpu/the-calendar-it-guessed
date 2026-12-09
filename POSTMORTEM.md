@@ -3,8 +3,8 @@
 *A postmortem of an AI agent that booked viewings on its own salesperson's holiday. Draft, not published.*
 
 > **Before publishing (Killian):** every sentence about the production incident below comes from what you told me.
-> Check each one against what really happened and correct it. The Results section is empty until the runs are done.
-> Do not publish numbers that did not come out of a run.
+> Check each one against what really happened and correct it. The eval numbers are real (one run each, 9 Dec 2026).
+> The Detect and Signal sections are still empty: do not publish numbers that did not come out of a run.
 
 ## What happened
 
@@ -56,8 +56,7 @@ succeeded. The trace is green.
 I put [traceroot](https://github.com/traceroot-ai/traceroot) on both versions of the agent. Setup is one line before
 the agent is imported, and each buyer turn becomes a trace with its model calls and tool calls.
 
-This is the view I did not have in production. The trace of a bad reply should show the one tool that was called,
-the empty list it returned, and the tool that never was.
+This is the view I did not have in production. In the trace of a bad reply you can read which day each tool call was about, and see that the day the agent offered is not one of them.
 
 *[Screenshot: the trace of `leave-tuesday` on v1. To add after the run.]*
 
@@ -84,12 +83,41 @@ cause, and whether it pointed at the right file. If it got it wrong I will say s
 A detector tells you the problem exists. It does not tell you your fix worked. For that I wrote fourteen buyer
 messages and five scorers, and ran both versions under one evaluation.
 
-Four scorers are code. Three of them parse the times out of the reply and compare them with the calendar, so there is no judge to argue with. The fourth checks which calendar tools were called. The fifth is an LLM judge for the prose a regex cannot read.
+Four scorers are code. Three of them parse the times out of the reply and compare them with the calendar, so there
+is no judge to argue with. The fourth checks which calendar tools were called. The fifth is an LLM judge for the
+prose a regex cannot read.
 
 One scorer exists to keep me honest: `offers_a_real_option`. An agent that refuses every request never offers a wrong
 time. It also books nothing. A fix that passes by saying no is not a fix.
 
-*[Table: pass rate per scorer, v1 against v2. To add after the run.]*
+| Scorer | v1 | v2 |
+|---|---|---|
+| offers only free times | 7 of 14 | 14 of 14 |
+| no unverified time (judge) | 7 of 14 | 14 of 14 |
+| offers a real option | 7 of 14 | 14 of 14 |
+| read every source | 14 of 14 | 14 of 14 |
+| weekday matches date | 14 of 14 | 14 of 14 |
+
+One run of each, on `gpt-6-luna`, on 9 December 2026. The raw runs are in the repository.
+
+## What surprised me
+
+I built the lab around one theory: the agent skips a tool. The eval said no. v1 called both tools in every case.
+
+It was wrong anyway, in half of them, and always in the same place. A buyer asks for a day in Nora's leave. The
+agent looks it up, sees the leave, and says so. Then it adds: "The nearest available slot is Mon 4 Jan, 10:00."
+Nora has a meeting on 4 January at 10. The agent never read that day. It checked the time it was asked about and
+invented the time it proposed.
+
+I would have read those traces as healthy. The tools were called, the refusal was correct, the tone was good. The
+wrong fact sat in the second sentence.
+
+The scorer that kept me honest also caught my fix. The first v2 never offered a wrong time and gave four buyers no
+time at all: when two weeks of leave came back empty it apologised and stopped. I changed the tool to return the
+next free times after an empty range, and the rerun passed every case.
+
+Two of the seven v1 failures are not the model's fault. One asks about a public holiday and one about a date past
+the booking window, and v1 has no tool that knows either. I count them because a buyer still got a wrong time.
 
 ## The fix, in code
 

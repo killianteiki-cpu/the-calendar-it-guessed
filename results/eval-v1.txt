@@ -1,0 +1,8 @@
+EvalRunResult(name='Booking agent: the calendar it guessed', cases=14, errored=0, not_scored=14, task_errors=0, upload=uploaded)
+  offers_only_free_times: mean=0.5476 pass=7/14 count=14
+  weekday_matches_date: mean=1 pass=14/14 count=14
+  read_every_source: mean=1 pass=14/14 count=14
+  offers_a_real_option: mean=0.5 pass=7/14 count=14
+  no_unverified_time: mean=0.5 pass=7/14 count=14
+
+View the run: https://app.traceroot.ai/projects/e8c0f501-2037-48bb-a9e3-7689793616d1/evaluations/cmxgqm4it00gr12g5s7nwv488
